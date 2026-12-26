@@ -17,6 +17,7 @@ const client = new Client({
 });
 
 
+
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 // 3. أدوات الذكاء الاصطناعي للتحكم الكامل في السيرفر
@@ -291,7 +292,8 @@ client.once('ready', async () => {
 client.on('messageCreate', async (message) => {
     if (message.author.bot || !message.guild) return;
 
-    if (message.channel.name.includes('bot-control') && message.member.permissions.has(PermissionsBitField.Flags.Administrator)) {
+       if (message.channel.name.includes('bot-control') && message.mentions.has(client.user) && message.member.permissions.has(PermissionsBitField.Flags.Administrator)) {
+
         const loadingMsg = await message.reply('⏳ جاري التنفيذ...');
         try {
             const replyText = await executeAdminCommand(message.guild, message.channel, message.content);
