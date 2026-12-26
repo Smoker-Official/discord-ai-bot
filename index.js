@@ -108,7 +108,7 @@ client.once('ready', async () => {
 
     const commands = [
         new SlashCommandBuilder()
-            .setName('ai')
+            .setName('manage')
             .setDescription('أمر الذكاء الاصطناعي لإدارة السيرفر بالكامل')
             .addStringOption(option =>
                 option.setName('command')
@@ -127,9 +127,9 @@ client.once('ready', async () => {
     }
 });
 
-// 5. استقبال وتنفيذ أمر /ai
+// 5. استقبال وتنفيذ أمر /'manage'
 client.on('interactionCreate', async (interaction) => {
-    if (!interaction.isChatInputCommand() || interaction.commandName !== 'ai') return;
+    if (!interaction.isChatInputCommand() || interaction.commandName !== 'manage') return;
 
     if (!interaction.member.permissions.has(PermissionsBitField.Flags.Administrator)) {
         return interaction.reply({ content: '❌ هذا الأمر مخصص للأدمن فقط.', ephemeral: true });
@@ -286,4 +286,5 @@ client.on('interactionCreate', async (interaction) => {
 });
 
 client.login(process.env.DISCORD_TOKEN);
+
 
