@@ -136,7 +136,8 @@ client.on('interactionCreate', async (interaction) => {
     }
 
     const prompt = interaction.options.getString('command');
-    await interaction.deferReply();
+    await interaction.deferReply({ ephemeral: true });
+
 
     try {
         const existingChannels = interaction.guild.channels.cache.map(c => `${c.name} (${c.type === 4 ? 'قسم' : 'غرفة'})`).join(', ');
