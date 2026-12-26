@@ -18,6 +18,7 @@ const client = new Client({
 
 
 
+
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 // 3. أدوات الذكاء الاصطناعي للتحكم الكامل في السيرفر
