@@ -152,8 +152,9 @@ client.on('messageCreate', async (message) => {
     // ==========================================
     // 2. لوحة تحكم الأدمن الشاملة (!ai)
     // ==========================================
-        if (message.mentions.has(client.user) && isAdmin) {
+       if (message.mentions.has(client.user) && isAdmin) {
         const prompt = message.content.replace(/<@!?[0-9]+>/g, '').trim();
+
 
         if (!prompt) {
             return message.reply('💡 اكتب أي أمر تريده بعد `!ai`، مثلاً:\n- `!ai أنشئ قسم للألعاب وبداخله غرفة ببجي وغرفة صوتية`\n- `!ai اقفل غرفة الشات العام`\n- `!ai اكتب إعلان عن بطولة اليوم في غرفة الإعلانات مع منشن للكل`\n- `!ai امسح 20 رسالة`');
