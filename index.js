@@ -142,7 +142,7 @@ client.on('interactionCreate', async (interaction) => {
         const existingChannels = interaction.guild.channels.cache.map(c => `${c.name} (${c.type === 4 ? 'قسم' : 'غرفة'})`).join(', ');
 
         const response = await ai.models.generateContent({
-            model: 'gemini-2.5-flash',
+            model: 'gemini-2.5-flash-lite',
             contents: `الغرف والأقسام الموجودة حالياً في السيرفر: [${existingChannels}]\n\nأمر الأدمن: ${prompt}`,
             config: {
                 systemInstruction: 'أنت مدير سيرفر ديسكورد خبير ومحترف. نفذ جميع أوامر الأدمن بدقة باستخدام الأدوات المتاحة لك (يمكنك استدعاء أكثر من أداة في نفس الوقت). صغ الإعلانات بأسلوب جذاب واحترافي مع إيموجي مناسب.',
