@@ -12,10 +12,10 @@ app.listen(process.env.PORT || 3000, () => console.log('🌐 خادم الويب
 const client = new Client({
     intents: [
         GatewayIntentBits.Guilds,
-        GatewayIntentBits.GuildMessages,
-        GatewayIntentBits.MessageContent
+        GatewayIntentBits.GuildMessages
     ]
 });
+
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -152,8 +152,9 @@ client.on('messageCreate', async (message) => {
     // ==========================================
     // 2. لوحة تحكم الأدمن الشاملة (!ai)
     // ==========================================
-    if (message.content.startsWith('!ai') && isAdmin) {
-        const prompt = message.content.slice(3).trim();
+        if (message.mentions.has(client.user) && isAdmin) {
+        const prompt = message.content.replace(/<@!?[0-9]+>/g, '').trim();
+
         if (!prompt) {
             return message.reply('💡 اكتب أي أمر تريده بعد `!ai`، مثلاً:\n- `!ai أنشئ قسم للألعاب وبداخله غرفة ببجي وغرفة صوتية`\n- `!ai اقفل غرفة الشات العام`\n- `!ai اكتب إعلان عن بطولة اليوم في غرفة الإعلانات مع منشن للكل`\n- `!ai امسح 20 رسالة`');
         }
